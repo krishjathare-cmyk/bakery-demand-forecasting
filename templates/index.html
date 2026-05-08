@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bakery Demand Forecasting</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: #101513;
+      color: #edf7f2;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+    }
+    main {
+      width: min(920px, 100%);
+      background: #1c2421;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 32px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+    }
+    p {
+      color: #b9c8c1;
+      line-height: 1.6;
+    }
+    form {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 24px 0;
+    }
+    input, button {
+      border: 0;
+      border-radius: 4px;
+      padding: 12px 14px;
+      font-size: 16px;
+    }
+    button {
+      background: #8ad5c2;
+      color: #06231d;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin: 24px 0;
+    }
+    .card {
+      background: #26322e;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      padding: 16px;
+    }
+    .items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .item {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      background: #131b18;
+      border-radius: 4px;
+      padding: 10px 12px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Bakery Demand Forecasting</h1>
+    <p>Production recommendations based on historical demand patterns by weekday and weekend behavior.</p>
+
+    <form action="/" method="get">
+      <input type="date" name="date" aria-label="Prediction date">
+      <button type="submit">Predict Demand</button>
+    </form>
+
+    <section class="summary">
+      <div class="card">
+        <strong>Date</strong>
+        <p>{{ prediction.date }}</p>
+      </div>
+      <div class="card">
+        <strong>Day</strong>
+        <p>{{ prediction.day_name }}</p>
+      </div>
+      <div class="card">
+        <strong>Weekend</strong>
+        <p>{{ prediction.weekend }}</p>
+      </div>
+      <div class="card">
+        <strong>Model</strong>
+        <p>{{ prediction.model_name }}</p>
+      </div>
+    </section>
+
+    <h2>Top Production Recommendations</h2>
+    <div class="items">
+      {% for item, quantity in top_items %}
+      <div class="item">
+        <span>{{ item }}</span>
+        <strong>{{ quantity }}</strong>
+      </div>
+      {% endfor %}
+    </div>
+  </main>
+</body>
+</html>

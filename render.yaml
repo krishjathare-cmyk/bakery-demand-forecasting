@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: bakery-demand-forecasting
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app

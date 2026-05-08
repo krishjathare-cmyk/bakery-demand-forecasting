@@ -1,0 +1,15 @@
+.venv/
+venv/
+myenv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+node_modules/
+*.log
+data.json
+package-lock.json
+*.bak
+*.~bak
+.DS_Store
+Thumbs.db
